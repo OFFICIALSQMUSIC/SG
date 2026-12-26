@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SQMUSIC | Games</title>
+  <meta name="description" content="SQMUSIC | Games — Lumen Swarm. Neon survivor." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <!-- Virtual Joystick -->
+    <div id="joystick-zone" class="hidden">
+      <div id="joystick-base">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <!-- Shoot / Ult buttons -->
+    <div id="action-buttons" class="hidden">
+      <button id="btn-shoot" class="action-btn">FIRE</button>
+      <button id="btn-ult" class="action-btn ult">ULT</button>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="top-bar">
+        <div class="stat"><span class="label">LVL</span><span id="lvl">1</span></div>
+        <div id="xp-bar-wrap"><div id="xp-bar"></div></div>
+        <div class="stat"><span class="label">TIME</span><span id="time">0:00</span></div>
+      </div>
+      <div id="sub-bar">
+        <div>Kills: <span id="kills">0</span></div>
+        <div id="combo-display" class="hidden">COMBO x<span id="combo">1</span></div>
+        <div id="coins-hud">◆ <span id="coins">0</span></div>
+      </div>
+      <div id="hp-bar-wrap">
+        <div id="hp-bar"></div>
+        <span id="hp-text">100/100</span>
+      </div>
+      <div id="ult-bar-wrap">
+        <div id="ult-bar"></div>
+        <span id="ult-label">ULT</span>
+      </div>
+      <div id="boss-bar-wrap" class="hidden">
+        <div id="boss-name">ELITE</div>
+        <div id="boss-bar-bg"><div id="boss-bar"></div></div>
+      </div>
+      <button id="btn-pause" class="icon-btn">❚❚</button>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="menu" class="screen">
+      <div class="logo">
+        <div class="brand">SQMUSIC | Games</div>
+        <h1>LUMEN</h1>
+        <h2>SWARM</h2>
+      </div>
+      <p class="tagline">Survive the neon swarm</p>
+      <button id="btn-start" class="btn main">PLAY</button>
+      <div class="menu-row">
+        <button id="btn-wardrobe" class="btn">WARDROBE</button>
+        <button id="btn-shop" class="btn">SHOP</button>
+      </div>
+      <button id="btn-settings" class="btn">SETTINGS</button>
+      <div class="best">Best: <span id="best-time">0:00</span> · Kills: <span id="best-kills">0</span> · ◆ <span id="menu-coins">0</span></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settings" class="screen hidden">
+      <h2>SETTINGS</h2>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span>Control Mode</span>
+          <select id="set-controls">
+            <option value="auto">Auto (Mouse / Touch)</option>
+            <option value="joystick">Virtual Joystick</option>
+            <option value="keyboard">Keyboard (WASD)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>Manual Shoot Buttons</span>
+          <label class="switch">
+            <input type="checkbox" id="set-manual-shoot" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>Sound</span>
+          <label class="switch">
+            <input type="checkbox" id="set-sound" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>Screen Shake</span>
+          <label class="switch">
+            <input type="checkbox" id="set-shake" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <button id="btn-settings-back" class="btn main">BACK</button>
+    </div>
+
+    <!-- WARDROBE -->
+    <div id="wardrobe" class="screen hidden">
+      <h2>WARDROBE</h2>
+      <p class="sub">Choose your skin</p>
+      <div id="skin-grid"></div>
+      <button id="btn-wardrobe-back" class="btn main">BACK</button>
+    </div>
+
+    <!-- SHOP -->
+    <div id="shop" class="screen hidden">
+      <h2>SHOP</h2>
+      <p class="sub">◆ <span id="shop-coins">0</span></p>
+      <div id="shop-list"></div>
+      <button id="btn-shop-back" class="btn main">BACK</button>
+    </div>
+
+    <!-- LEVEL UP -->
+    <div id="levelup" class="screen hidden">
+      <h2>LEVEL UP</h2>
+      <p class="sub">Choose an upgrade</p>
+      <div id="upgrade-choices"></div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause" class="screen hidden">
+      <h2>PAUSED</h2>
+      <button id="btn-resume" class="btn main">RESUME</button>
+      <button id="btn-pause-settings" class="btn">SETTINGS</button>
+      <button id="btn-quit" class="btn">QUIT TO MENU</button>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="gameover" class="screen hidden">
+      <h2>OVERWHELMED</h2>
+      <div class="go-stats">
+        <div>Survived <span id="go-time">0:00</span></div>
+        <div>Kills <span id="go-kills">0</span></div>
+        <div>Level <span id="go-lvl">1</span></div>
+        <div>Earned ◆ <span id="go-coins">0</span></div>
+      </div>
+      <button id="btn-again" class="btn main">AGAIN</button>
+      <button id="btn-menu" class="btn">MENU</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
